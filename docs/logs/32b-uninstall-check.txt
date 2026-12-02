@@ -1,0 +1,4 @@
+# Partie 4.10 — Vérification après suppression
+$ helm list && kubectl get all,cm -l app.kubernetes.io/instance=my-app
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
+No resources found in default namespace.

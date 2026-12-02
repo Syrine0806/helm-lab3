@@ -1,0 +1,17 @@
+# Partie 4.8 — Upgrader avec l'environnement production
+$ helm upgrade my-app ./mychart -f environments/prod-values.yaml --wait --timeout 5m | head -7 && kubectl get pods -l app.kubernetes.io/instance=my-app && kubectl port-forward svc/my-app-mychart 18081:80 >/dev/null 2>&1 & sleep 50; curl -s http://127.0.0.1:18081 | grep h1; kill %1
+Release "my-app" has been upgraded. Happy Helming!
+NAME: my-app
+LAST DEPLOYED: Wed Dec  2 21:01:27 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+NAME                              READY   STATUS      RESTARTS   AGE
+my-app-mychart-65797c6fc-crwf8    0/1     Completed   0          26s
+my-app-mychart-774fd6d64b-76ljk   1/1     Running     0          6s
+my-app-mychart-774fd6d64b-gb8tg   1/1     Running     0          10s
+my-app-mychart-774fd6d64b-hxlvg   1/1     Running     0          10s
+my-app-mychart-774fd6d64b-s2pgn   1/1     Running     0          10s
+my-app-mychart-774fd6d64b-stwj6   1/1     Running     0          6s
+    <h1>Bonjour depuis production !</h1>

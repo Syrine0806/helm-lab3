@@ -1,0 +1,22 @@
+# Partie 3.2 — Installer avec le fichier de valeurs
+$ helm install my-nginx bitnami/nginx --version 25.2.20 -f partie3/custom-values.yaml --wait --timeout 5m | head -7 && kubectl get deploy,pods,svc,ingress -l app.kubernetes.io/instance=my-nginx
+NAME: my-nginx
+LAST DEPLOYED: Wed Dec  2 20:58:16 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/my-nginx   3/3     3            3           15s
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/my-nginx-74975cd64f-c55l9   1/1     Running   0          15s
+pod/my-nginx-74975cd64f-hzcbh   1/1     Running   0          15s
+pod/my-nginx-74975cd64f-pxsfw   1/1     Running   0          15s
+
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+service/my-nginx   ClusterIP   10.96.23.202   <none>        80/TCP,443/TCP   15s
+
+NAME                                 CLASS    HOSTS         ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/my-nginx   <none>   nginx.local             80      15s

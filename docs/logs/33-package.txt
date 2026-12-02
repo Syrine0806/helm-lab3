@@ -1,0 +1,28 @@
+# Bonus — Empaqueter la charte
+$ helm package mychart -d charts-repo/charts && helm repo index charts-repo/charts --url http://localhost:18080/charts && ls charts-repo/charts && cat charts-repo/charts/index.yaml
+Successfully packaged chart and saved it to: charts-repo/charts/mychart-0.1.0.tgz
+index.yaml
+mychart-0.1.0.tgz
+apiVersion: v1
+entries:
+  mychart:
+  - apiVersion: v2
+    appVersion: "1.25"
+    created: "2026-12-02T21:03:16.42198+01:00"
+    description: Serveur NGINX affichant une page d'accueil configurable par environnement
+      (Lab 3 Helm)
+    digest: 3b72ad63a070495c491119d5ca22e15a9fde77a49574161a92061e4214855807
+    keywords:
+    - nginx
+    - helm
+    - lab
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: Syrine Guesmi
+      url: https://github.com/Syrine0806
+    name: mychart
+    type: application
+    urls:
+    - http://localhost:18080/charts/mychart-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-02T21:03:16.420362+01:00"

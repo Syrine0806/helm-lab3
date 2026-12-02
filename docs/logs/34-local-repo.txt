@@ -1,0 +1,8 @@
+# Bonus — Servir et utiliser le repo local
+$ helm repo add local-repo http://localhost:18080/charts && helm repo update local-repo && helm search repo local-repo
+"local-repo" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "local-repo" chart repository
+Update Complete. ⎈Happy Helming!⎈
+NAME              	CHART VERSION	APP VERSION	DESCRIPTION                                       
+local-repo/mychart	0.1.0        	1.25       	Serveur NGINX affichant une page d'accueil conf...

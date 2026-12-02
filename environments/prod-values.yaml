@@ -1,0 +1,6 @@
+# Surcharges pour l'environnement de production (fusionnées avec mychart/values.yaml)
+# Usage : helm upgrade my-app ./mychart -f environments/prod-values.yaml
+replicaCount: 5
+
+env:
+  name: production

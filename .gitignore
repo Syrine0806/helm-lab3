@@ -1,0 +1,14 @@
+# Artefacts Helm générés
+*.tgz
+charts-repo/
+mychart/charts/*.tgz
+
+# Kubeconfig / secrets locaux
+*.kubeconfig
+kubeconfig*
+.env
+
+# Divers
+.DS_Store
+__pycache__/
+.venv/

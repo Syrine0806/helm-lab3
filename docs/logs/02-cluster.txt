@@ -1,0 +1,6 @@
+# Partie 1 — Cluster Kubernetes local (kind)
+$ kind get clusters && kubectl cluster-info | head -1 && kubectl get nodes
+helm-lab
+Kubernetes control plane is running at https://127.0.0.1:50857
+NAME                     STATUS   ROLES           AGE   VERSION
+helm-lab-control-plane   Ready    control-plane   31s   v1.37.0

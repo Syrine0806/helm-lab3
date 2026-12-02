@@ -1,0 +1,6 @@
+# Partie 4.9 — Vérification après rollback
+$ kubectl get pods -l app.kubernetes.io/instance=my-app; kubectl port-forward svc/my-app-mychart 18081:80 >/dev/null 2>&1 & sleep 3; curl -s http://127.0.0.1:18081 | grep h1; kill %1
+NAME                             READY   STATUS    RESTARTS   AGE
+my-app-mychart-65797c6fc-4f7zg   1/1     Running   0          27s
+my-app-mychart-65797c6fc-nkzqg   1/1     Running   0          29s
+    <h1>Bonjour depuis dev !</h1>

@@ -1,0 +1,29 @@
+# Partie 4.3 — Structure finale de la charte
+$ find mychart -type f | sort && cat mychart/Chart.yaml
+mychart/.DS_Store
+mychart/.helmignore
+mychart/Chart.yaml
+mychart/templates/NOTES.txt
+mychart/templates/_helpers.tpl
+mychart/templates/configmap.yaml
+mychart/templates/deployment.yaml
+mychart/templates/service.yaml
+mychart/templates/tests/test-connection.yaml
+mychart/values.schema.json
+mychart/values.yaml
+apiVersion: v2
+name: mychart
+description: Serveur NGINX affichant une page d'accueil configurable par environnement (Lab 3 Helm)
+type: application
+# Version de la charte (SemVer) : à incrémenter à chaque modification de la charte
+version: 0.1.0
+# Version de l'application déployée (tag d'image par défaut)
+appVersion: "1.25"
+kubeVersion: ">=1.25.0-0"
+keywords:
+  - nginx
+  - helm
+  - lab
+maintainers:
+  - name: Syrine Guesmi
+    url: https://github.com/Syrine0806

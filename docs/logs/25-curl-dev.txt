@@ -1,0 +1,9 @@
+# Partie 4.7 — Page servie par NGINX (dev)
+$ kubectl port-forward svc/my-app-mychart 18081:80 >/dev/null 2>&1 & sleep 3; curl -s http://127.0.0.1:18081; kill %1
+<!DOCTYPE html>
+<html>
+  <head><meta charset="utf-8"><title>my-app</title></head>
+  <body>
+    <h1>Bonjour depuis dev !</h1>
+  </body>
+</html>

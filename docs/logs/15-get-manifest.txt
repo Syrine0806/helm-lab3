@@ -1,0 +1,29 @@
+# Partie 3.3 — Vérifier le rendu final (extraits)
+$ helm get manifest my-nginx | grep -E '^kind:' | sort | uniq -c && helm get manifest my-nginx | grep -nE 'replicas:|image: |host: nginx.local|type: ClusterIP' && helm get values my-nginx
+   1 kind: Deployment
+   1 kind: Ingress
+   1 kind: NetworkPolicy
+   1 kind: PodDisruptionBudget
+   1 kind: Secret
+   1 kind: Service
+   1 kind: ServiceAccount
+97:  type: ClusterIP
+123:  replicas: 3
+170:          image: registry-1.docker.io/bitnami/nginx@sha256:21f1487a4a7839f932fee97f004555926402653557ffeda6947fb8bc8440f32f
+210:          image: registry-1.docker.io/bitnami/nginx@sha256:21f1487a4a7839f932fee97f004555926402653557ffeda6947fb8bc8440f32f
+USER-SUPPLIED VALUES:
+image:
+  digest: sha256:21f1487a4a7839f932fee97f004555926402653557ffeda6947fb8bc8440f32f
+  tag: latest
+ingress:
+  enabled: true
+  hostname: nginx.local
+replicaCount: 3
+resources:
+  limits:
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+service:
+  type: ClusterIP

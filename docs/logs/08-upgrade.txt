@@ -1,0 +1,9 @@
+# Partie 2.6 — Upgrader la release (image.tag=1.25)
+$ helm upgrade my-nginx bitnami/nginx --reuse-values --set image.tag=1.25 | head -7
+Release "my-nginx" has been upgraded. Happy Helming!
+NAME: my-nginx
+LAST DEPLOYED: Wed Dec  2 20:55:40 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete

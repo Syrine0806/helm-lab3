@@ -1,0 +1,9 @@
+La release {{ .Release.Name }} (environnement : {{ .Values.env.name }}) est déployée
+dans le namespace {{ .Release.Namespace }} avec {{ .Values.replicaCount }} réplica(s).
+
+Accéder à la page d'accueil :
+  kubectl port-forward --namespace {{ .Release.Namespace }} svc/{{ include "mychart.fullname" . }} 18081:{{ .Values.service.port }}
+  curl http://127.0.0.1:18081
+
+Lancer les tests de la charte :
+  helm test {{ .Release.Name }} --namespace {{ .Release.Namespace }}

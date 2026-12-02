@@ -1,0 +1,56 @@
+# Valeurs par défaut de la charte "mychart" (environnement dev).
+# Surcharger par environnement avec -f, ex. : -f environments/prod-values.yaml
+
+# -- Nombre de pods NGINX
+replicaCount: 2
+
+image:
+  # -- Image du conteneur
+  repository: nginx
+  # -- Tag de l'image (chaîne entre guillemets : sans eux YAML lirait 1.25 comme un nombre).
+  # Vide = appVersion du Chart.yaml
+  tag: "1.25"
+  pullPolicy: IfNotPresent
+
+service:
+  # -- Type du Service Kubernetes (ClusterIP, NodePort, LoadBalancer)
+  type: ClusterIP
+  # -- Port exposé par le Service
+  port: 80
+  # -- Port d'écoute du conteneur NGINX
+  targetPort: 80
+
+env:
+  # -- Nom de l'environnement affiché dans la page d'accueil
+  name: dev
+
+# -- Surcharge du nom de la charte / du nom complet des ressources
+nameOverride: ""
+fullnameOverride: ""
+
+# -- Requêtes et limites de ressources du conteneur
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    memory: 64Mi
+
+# -- SecurityContext au niveau du pod
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+
+# -- SecurityContext au niveau du conteneur
+securityContext:
+  allowPrivilegeEscalation: false
+
+# -- Sondes de santé du conteneur
+livenessProbe:
+  httpGet:
+    path: /
+    port: http
+readinessProbe:
+  httpGet:
+    path: /
+    port: http

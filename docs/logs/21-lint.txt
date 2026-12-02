@@ -1,0 +1,13 @@
+# Bonne pratique — helm lint + validation par schéma
+$ helm lint ./mychart --strict; helm lint ./mychart --set replicaCount=0 --set service.type=Public 2>&1 | tail -7
+==> Linting ./mychart
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+[ERROR] templates/: values don't meet the specifications of the schema(s) in the following chart(s):
+mychart:
+- at '/replicaCount': minimum: got 0, want 1
+- at '/service/type': value must be one of 'ClusterIP', 'NodePort', 'LoadBalancer'
+
+
+Error: 1 chart(s) linted, 1 chart(s) failed

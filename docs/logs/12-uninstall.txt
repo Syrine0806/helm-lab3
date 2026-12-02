@@ -1,0 +1,6 @@
+# Partie 2.8 — Supprimer la release
+$ helm uninstall my-nginx --wait && helm list && kubectl get all -l app.kubernetes.io/instance=my-nginx
+release "my-nginx" uninstalled
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
+NAME                            READY   STATUS      RESTARTS   AGE
+pod/my-nginx-675458f68c-rxxph   0/1     Completed   0          3m7s

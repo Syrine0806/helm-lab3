@@ -1,0 +1,11 @@
+# Bonus — Installer depuis le repo local
+$ helm install demo local-repo/mychart --version 0.1.0 --set env.name=local-repo --wait | head -6 && helm list && helm uninstall demo --wait
+NAME: demo
+LAST DEPLOYED: Wed Dec  2 21:03:39 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+NAME	NAMESPACE	REVISION	UPDATED                             	STATUS  	CHART        	APP VERSION
+demo	default  	1       	2026-12-02 21:03:39.904821 +0100 CET	deployed	mychart-0.1.0	1.25       
+release "demo" uninstalled

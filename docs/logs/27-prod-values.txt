@@ -1,0 +1,44 @@
+# Partie 4.8 — Fichier prod-values.yaml + diff du rendu
+$ cat environments/prod-values.yaml && diff <(helm template my-app ./mychart) <(helm template my-app ./mychart -f environments/prod-values.yaml)
+# Surcharges pour l'environnement de production (fusionnées avec mychart/values.yaml)
+# Usage : helm upgrade my-app ./mychart -f environments/prod-values.yaml
+replicaCount: 5
+
+env:
+  name: production
+13c13
+<     app.kubernetes.io/environment: "dev"
+---
+>     app.kubernetes.io/environment: "production"
+20c20
+<         <h1>Bonjour depuis dev !</h1>
+---
+>         <h1>Bonjour depuis production !</h1>
+36c36
+<     app.kubernetes.io/environment: "dev"
+---
+>     app.kubernetes.io/environment: "production"
+60c60
+<     app.kubernetes.io/environment: "dev"
+---
+>     app.kubernetes.io/environment: "production"
+62c62
+<   replicas: 2
+---
+>   replicas: 5
+72c72
+<         checksum/config: 4c6141ae270f26315148af51b6dd1623654bc017ec1112ad9d9f3fa5e73c7efe
+---
+>         checksum/config: 494b9c3ac0c3f05a60cfe8992599096967cec549afef0a1e8009ac22b6e6cab8
+79c79
+<         app.kubernetes.io/environment: "dev"
+---
+>         app.kubernetes.io/environment: "production"
+129c129
+<     app.kubernetes.io/environment: "dev"
+---
+>     app.kubernetes.io/environment: "production"
+141c141
+<         - wget -qO- http://my-app-mychart:80 | grep "Bonjour depuis dev"
+---
+>         - wget -qO- http://my-app-mychart:80 | grep "Bonjour depuis production"

@@ -1,0 +1,8 @@
+# Partie 2.1 — Ajouter le repo Bitnami
+$ helm repo add bitnami https://charts.bitnami.com/bitnami && helm repo update && helm repo list
+"bitnami" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "bitnami" chart repository
+Update Complete. ⎈Happy Helming!⎈
+NAME   	URL                               
+bitnami	https://charts.bitnami.com/bitnami

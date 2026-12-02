@@ -1,0 +1,12 @@
+# Partie 4.8 — Vérification de la production
+$ kubectl get deploy,pods -l app.kubernetes.io/instance=my-app; kubectl port-forward svc/my-app-mychart 18081:80 >/dev/null 2>&1 & sleep 3; curl -s http://127.0.0.1:18081 | grep h1; kill %1
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/my-app-mychart   5/5     5            5           76s
+
+NAME                                  READY   STATUS    RESTARTS   AGE
+pod/my-app-mychart-774fd6d64b-76ljk   1/1     Running   0          56s
+pod/my-app-mychart-774fd6d64b-gb8tg   1/1     Running   0          60s
+pod/my-app-mychart-774fd6d64b-hxlvg   1/1     Running   0          60s
+pod/my-app-mychart-774fd6d64b-s2pgn   1/1     Running   0          60s
+pod/my-app-mychart-774fd6d64b-stwj6   1/1     Running   0          56s
+    <h1>Bonjour depuis production !</h1>

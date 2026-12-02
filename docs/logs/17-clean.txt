@@ -1,0 +1,8 @@
+# Partie 4.2 — Nettoyer les templates par défaut
+$ rm mychart/templates/*.yaml mychart/templates/tests/*.yaml && ls -A mychart/templates mychart/templates/tests
+mychart/templates:
+NOTES.txt
+_helpers.tpl
+tests
+
+mychart/templates/tests:

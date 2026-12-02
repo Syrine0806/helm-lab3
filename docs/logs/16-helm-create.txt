@@ -1,0 +1,19 @@
+# Partie 4.1 — Créer la structure de la charte
+$ helm create mychart && find mychart -print | sort | sed 's|[^/]*/|  |g'
+Creating mychart
+mychart
+  .helmignore
+  Chart.yaml
+  charts
+  templates
+    NOTES.txt
+    _helpers.tpl
+    deployment.yaml
+    hpa.yaml
+    httproute.yaml
+    ingress.yaml
+    service.yaml
+    serviceaccount.yaml
+    tests
+      test-connection.yaml
+  values.yaml

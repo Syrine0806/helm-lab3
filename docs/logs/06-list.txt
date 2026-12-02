@@ -1,0 +1,9 @@
+# Partie 2.4 — Lister les releases
+$ helm list && kubectl get pods,svc -l app.kubernetes.io/instance=my-nginx
+NAME    	NAMESPACE	REVISION	UPDATED                             	STATUS  	CHART        	APP VERSION
+my-nginx	default  	1       	2026-12-02 20:54:45.742688 +0100 CET	deployed	nginx-25.2.20	1.31.10    
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/my-nginx-675458f68c-rxxph   1/1     Running   0          43s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/my-nginx   ClusterIP   10.96.234.221   <none>        80/TCP,443/TCP   43s

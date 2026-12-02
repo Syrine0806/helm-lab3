@@ -1,0 +1,3 @@
+# Partie 4.10 — Supprimer la release
+$ helm uninstall my-app --wait
+release "my-app" uninstalled

@@ -1,0 +1,14 @@
+# Partie 2.5 — Valeurs par défaut (extrait)
+$ helm show values bitnami/nginx | wc -l && helm show values bitnami/nginx | grep -nE '^(image|replicaCount|service|ingress):' && helm show values bitnami/nginx | sed -n '94,100p'
+    1310
+94:image:
+147:replicaCount: 1
+695:service:
+895:ingress:
+image:
+  registry: registry-1.docker.io
+  repository: bitnami/nginx
+  tag: latest
+  digest: ""
+  ## Specify a imagePullPolicy
+  ## ref: https://kubernetes.io/docs/concepts/containers/images/#pre-pulled-images

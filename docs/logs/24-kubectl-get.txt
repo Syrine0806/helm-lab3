@@ -1,0 +1,11 @@
+# Partie 4.7 — Vérifier dans Kubernetes
+$ kubectl get pods,svc,configmaps -l app.kubernetes.io/instance=my-app
+NAME                                 READY   STATUS    RESTARTS   AGE
+pod/my-app-mychart-65797c6fc-crwf8   1/1     Running   0          2s
+pod/my-app-mychart-65797c6fc-wscl9   1/1     Running   0          2s
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/my-app-mychart   ClusterIP   10.96.206.177   <none>        80/TCP    2s
+
+NAME                            DATA   AGE
+configmap/my-app-mychart-html   1      2s

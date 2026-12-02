@@ -1,0 +1,117 @@
+# Partie 4.5 — Tester le rendu sans installer (dry-run)
+$ helm install --dry-run --debug my-app ./mychart 2>&1 | sed -n '/^MANIFEST:/,/^NOTES:/p' | grep -vE '^\s*#|^NOTES:'
+MANIFEST:
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-app-mychart-html
+  labels:
+    helm.sh/chart: mychart-0.1.0
+    app.kubernetes.io/name: mychart
+    app.kubernetes.io/instance: my-app
+    app.kubernetes.io/version: "1.25"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/environment: "dev"
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+      <head><meta charset="utf-8"><title>my-app</title></head>
+      <body>
+        <h1>Bonjour depuis dev !</h1>
+      </body>
+    </html>
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-app-mychart
+  labels:
+    helm.sh/chart: mychart-0.1.0
+    app.kubernetes.io/name: mychart
+    app.kubernetes.io/instance: my-app
+    app.kubernetes.io/version: "1.25"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/environment: "dev"
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
+  selector:
+    app.kubernetes.io/name: mychart
+    app.kubernetes.io/instance: my-app
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app-mychart
+  labels:
+    helm.sh/chart: mychart-0.1.0
+    app.kubernetes.io/name: mychart
+    app.kubernetes.io/instance: my-app
+    app.kubernetes.io/version: "1.25"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/environment: "dev"
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mychart
+      app.kubernetes.io/instance: my-app
+  template:
+    metadata:
+      annotations:
+        checksum/config: 4c6141ae270f26315148af51b6dd1623654bc017ec1112ad9d9f3fa5e73c7efe
+      labels:
+        helm.sh/chart: mychart-0.1.0
+        app.kubernetes.io/name: mychart
+        app.kubernetes.io/instance: my-app
+        app.kubernetes.io/version: "1.25"
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/environment: "dev"
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: mychart
+          image: "nginx:1.25"
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            limits:
+              memory: 64Mi
+            requests:
+              cpu: 25m
+              memory: 32Mi
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html
+              readOnly: true
+      volumes:
+        - name: html
+          configMap:
+            name: my-app-mychart-html
+
+

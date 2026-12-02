@@ -1,0 +1,18 @@
+# Partie 4.6 — Installer la charte
+$ helm install my-app ./mychart --wait --timeout 5m
+NAME: my-app
+LAST DEPLOYED: Wed Dec  2 21:01:12 2026
+NAMESPACE: default
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+NOTES:
+La release my-app (environnement : dev) est déployée
+dans le namespace default avec 2 réplica(s).
+
+Accéder à la page d'accueil :
+  kubectl port-forward --namespace default svc/my-app-mychart 18081:80
+  curl http://127.0.0.1:18081
+
+Lancer les tests de la charte :
+  helm test my-app --namespace default
